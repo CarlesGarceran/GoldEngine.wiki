@@ -7,8 +7,6 @@ Abstract class used for printing out messages.
 <table>
 <tr>
 <th> Method </th>
-</tr>
-<tr>
 <tb> void Log(string); </tb>
 </tr>
 </table>
