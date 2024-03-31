@@ -34,6 +34,9 @@ Abstract class used for printing out messages.
 <td> Displays an output message using the '[Fatal]' Tag. (Using this one will cause the process to terminate.) </td>
 </tr>
 
+</table>
+
+
 
 ## Examples
 
@@ -43,5 +46,3 @@ function Start()
    Logging.Log("Hello world");
 end
 `
-
-</table>
