@@ -36,7 +36,7 @@ Abstract class used for printing out messages.
 
 <tr>
 <td> void clearLogs(void); </td>
-<td> Removes all the entries from the logging api. (Will throw an error if ran on production) </td>
+<td> Removes all the entries from the logging api. (Will throw a warning if ran on production (compiled game). ) </td>
 </tr>
 
 <tr>
