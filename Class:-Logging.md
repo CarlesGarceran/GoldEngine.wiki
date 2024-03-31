@@ -6,6 +6,9 @@ Abstract class used for printing out messages.
 ## **Methods**
 <table>
 <tr>
-<tb> void Log(string); <tb>
+<th> Method </th>
+</tr>
 <tr>
+<tb> void Log(string); </tb>
+</tr>
 </table>
