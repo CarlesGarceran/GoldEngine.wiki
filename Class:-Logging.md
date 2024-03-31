@@ -13,4 +13,25 @@ Abstract class used for printing out messages.
 <td> void Log(string); </td>
 <td> Displays an output message using the '[INFO]' Tag. </td>
 </tr>
+
+<tr>
+<td> void LogDebug(string); </td>
+<td> Displays an output message using the '[Debug]' Tag. </td>
+</tr>
+
+<tr>
+<td> void LogWarning(string); </td>
+<td> Displays an output message using the '[Warning]' Tag. (Used for messages such as deprecations) </td>
+</tr>
+
+<tr>
+<td> void LogError(string); </td>
+<td> Displays an output message using the '[Error]' Tag. (Used by the Lua VirtualMachine when an exception is caught) </td>
+</tr>
+
+<tr>
+<td> void LogFatal(string); </td>
+<td> Displays an output message using the '[Fatal]' Tag. (Using this one will cause the process to terminate.) </td>
+</tr>
+
 </table>
