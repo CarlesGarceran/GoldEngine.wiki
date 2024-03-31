@@ -41,8 +41,8 @@ Abstract class used for printing out messages.
 ## Examples
 
 ### Lua
-`
+```lua
 function Start()
    Logging.Log("Hello world");
 end
-`
+```
