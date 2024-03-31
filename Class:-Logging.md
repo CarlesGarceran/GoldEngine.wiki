@@ -34,6 +34,16 @@ Abstract class used for printing out messages.
 <td> Displays an output message using the '[FATAL]' Tag. (Using this one will cause the process to terminate.) </td>
 </tr>
 
+<tr>
+<td> void clearLogs(void); </td>
+<td> Removes all the entries from the logging api. (Will throw an error if ran on production) </td>
+</tr>
+
+<tr>
+<td> array<Log> getLogs(void); </td>
+<td> Returns all the registered logs using the above methods (Log, LogError, etc.) </td>
+</tr>
+
 </table>
 
 
