@@ -46,3 +46,19 @@ function Start()
    Logging.Log("Hello world");
 end
 ```
+
+```cpp
+ref class NewBehaviour : public Engine::EngineObjects::Script
+{
+public:
+	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Script(name, transform)
+	{
+
+	}
+
+	void Start() override
+	{
+		Logging::Log("Hello world");
+	}
+};
+```
