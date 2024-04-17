@@ -1,7 +1,8 @@
 # Object
 
 ## **Definition**
-Gold Engine generic scene object definition
+Gold Engine generic scene object definition.
+The skeleton for making any kind of complex custom behaviour such as Daemons, model renderers, etc.
 
 ## **Properties**
 
