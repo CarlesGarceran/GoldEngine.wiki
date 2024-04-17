@@ -3,7 +3,7 @@
 ## **Definition**
 Generic engine object definition
 
-## ** Properties **
+## **Properties**
 
 <table>
 <tr>
