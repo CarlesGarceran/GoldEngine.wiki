@@ -1,7 +1,7 @@
 # Object
 
 ## **Definition**
-Generic engine object definition
+Gold Engine generic scene object definition
 
 ## **Properties**
 
