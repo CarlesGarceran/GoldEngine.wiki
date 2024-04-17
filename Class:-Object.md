@@ -127,7 +127,7 @@ On the other hand C++ and C# can access directly to the components due its OOP N
 ### Lua
 ```lua
 function Start()
-   Logging.Log(script.Name);
+   Logging.Log(script.name);
 end
 ```
 ### C++/CLI
