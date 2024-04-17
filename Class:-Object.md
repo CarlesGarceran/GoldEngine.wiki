@@ -72,7 +72,7 @@ Generic engine object definition
 
 <tr>
 <td> virtual void DrawImGUI(); </td>
-<td> Virtual method (undefined) that gets called on the ImGUI pass (last rendered feature). </td>
+<td> Virtual method (undefined) that gets called in the ImGUI pass (last rendered feature). </td>
 </tr>
 
 <tr>
