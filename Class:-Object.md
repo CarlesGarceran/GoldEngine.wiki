@@ -120,7 +120,7 @@ Depending on the language chosen we'll take different approaches for accessing t
 For instance:
 
 On Lua the self object is referenced under the word 'script'.<br>
-On the other hand C++ and C# can access directly to the components due its OOP Oriented Nature.
+On the other hand C++ and C# can access directly to the components due its OOP Nature.
 
 ## Examples
 
