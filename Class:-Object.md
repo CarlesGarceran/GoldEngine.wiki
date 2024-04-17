@@ -139,10 +139,10 @@ end
 ```
 ### C++/CLI
 ```cpp
-ref class NewBehaviour : public Engine::EngineObjects::Script
+ref class NewBehaviour : public Engine::Internal::Components::Object
 {
 public:
-	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Script(name, transform)
+	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Engine::Internal::Components::Object(name, transform)
 	{
 
 	}
