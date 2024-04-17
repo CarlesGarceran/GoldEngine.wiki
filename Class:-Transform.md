@@ -12,8 +12,8 @@ Component related to the Object, this component manages positions, rotations, sc
 </tr>
 
 <tr>
-<td> (readonly) String uid </td>
-<td> Unique identifier per transform (read-only) </td>
+<td> String uid </td>
+<td> Unique identifier per transform. touching this most likely will break the entire scene, but must be public due Newtonsoft.Json Limitations. </td>
 </tr>
 
 <tr>
