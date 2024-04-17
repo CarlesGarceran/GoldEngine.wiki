@@ -111,6 +111,12 @@ Component related to the Object, this component manages positions, rotations, sc
 <td> Returns reference object casted as the generic type T. </td>
 </tr>
 
+<tr>
+<td> String GetUID(); </td>
+<td> Returns the unique identifier of the current transform component. </td>
+</tr>
+
+
 </tr>
 
 </table>
