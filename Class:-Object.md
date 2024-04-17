@@ -7,43 +7,36 @@ Generic engine object definition
 
 <table>
 <tr>
-<th> Accessiblity Modifier </th>
 <th> Property </th>
 <th> Definition </th>
 </tr>
 
 <tr>
-<td> public </td>
 <td> String name </td>
 <td> Object name on the scene </td>
 </tr>
 
 <tr>
-<td> public </td>
 <td> readonly ObjectType type </td>
 <td> Type of object (cannot be updated) </td>
 </tr>
 
 <tr>
-<td> public </td>
 <td> Transform transform </td>
 <td> Transform component property </td>
 </tr>
 
 <tr>
-<td> public </td>
 <td> ViewSpace viewspace </td>
 <td> In which pipeline will the object will be rendered (2D or 3D) Pipeline. </td>
 </tr>
 
 <tr>
-<td> public </td>
 <td> Layer layerMask </td>
 <td> In which layer is the object located </td>
 </tr>
 
 <tr>
-<td> public </td>
 <td> String tag </td>
 <td> Tag associated to the object </td>
 </tr>
