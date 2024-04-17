@@ -142,7 +142,7 @@ end
 ref class NewBehaviour : public Engine::Internal::Components::Object
 {
 public:
-	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Engine::Internal::Components::Object(name, transform)
+	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Object(name, transform, ObjectType::Script, "MyTag")
 	{
 
 	}
