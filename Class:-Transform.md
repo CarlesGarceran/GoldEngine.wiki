@@ -87,12 +87,12 @@ Component related to the Object, this component manages positions, rotations, sc
 </tr>
 
 <tr>
-<td> Object getGameObject(void); </td>
-<td> Returns the linked Object reference. </td>
+<td> System.Object getGameObject(void); </td>
+<td> Returns the linked Object reference (as a generic clr object). </td>
 </tr>
 
 <tr>
-<td> Object SetReference(Object); </td>
+<td> void SetReference(Object); </td>
 <td> Sets the transform object reference to the passed Object. </td>
 </tr>
 
