@@ -23,7 +23,7 @@ The skeleton for making any kind of complex custom behaviour such as Daemons, mo
 </tr>
 
 <tr>
-<td> [Transform](https://github.com/ByCGS1999/GoldEngine/wiki/Class:-Transform) transform </td>
+<td> <a href="https://github.com/ByCGS1999/GoldEngine/wiki/Class:-Transform">Transform</a> transform </td>
 <td> Transform component property </td>
 </tr>
 
