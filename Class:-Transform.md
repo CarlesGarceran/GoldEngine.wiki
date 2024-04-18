@@ -1,7 +1,7 @@
 # Transform
 
 ## **Definition**
-Component related to the Object, this component manages positions, rotations, scaling and parenting in local and world space.</br>
+Component related to the Object, this component manages positions, rotations, scaling and parenting in local and world space.<br>
 Every object on the engine has one associated to it due its used for the object translations and positioning in 2d or 3d environment.
 
 ## **Properties**
