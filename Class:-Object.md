@@ -87,7 +87,7 @@ The skeleton for making any kind of complex custom behaviour such as Daemons, mo
 </tr>
 
 <tr>
-<td> void ToObjectType<T>(); </td>
+<td> T ToObjectType<T>(); </td>
 <td> Casts the current Object to a specified Object Type. Useful for casting to object inherits. </td>
 </tr>
 
