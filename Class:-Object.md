@@ -120,7 +120,7 @@ The skeleton for making any kind of complex custom behaviour such as Daemons, mo
 Depending on the language chosen we'll take different approaches for accessing the properties and methods of this class.
 For instance:
 
-On Lua the self object instanced can be accessed using the keyword 'script'.<br>
+On Lua the self object instanced can be accessed using the keyword 'self'.<br>
 On the other hand C++ and C# can access directly to the components due its OOP Nature.
 
 ## Examples
