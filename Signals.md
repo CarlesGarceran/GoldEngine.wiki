@@ -86,7 +86,7 @@ This class provides methods to bind and call signals of different types (`Simple
 
 ---
 
-# Engine::Managers::SignalManager Class
+# SignalManager Class
 
 The `SignalManager` class manages signals and signal handlers within an application.
 
