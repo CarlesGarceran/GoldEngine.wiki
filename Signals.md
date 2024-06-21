@@ -15,7 +15,7 @@ This class provides methods to bind and call signals of different types (`Simple
 </tr>
 
 <tr>
-<td> ManagedSignal(Engine::Managers::SignalManager^ signalManager)` </td>
+<td> ManagedSignal(SignalManager signalManager)` </td>
 <td> Initializes a new instance of the `ManagedSignal` class with a provided `SignalManager`. </td>
 </tr>
 </table>
@@ -29,32 +29,32 @@ This class provides methods to bind and call signals of different types (`Simple
 </tr>
 
 <tr>
-<td> void Bind(Signal<T>^ signal)` </td>
+<td> void Bind(Signal<T> signal)` </td>
 <td> Binds a signal without arguments to the instance. </td>
 </tr>
 
 <tr>
-<td> void Bind(SignalWithArg<T>^ signal)` </td>
+<td> void Bind(SignalWithArg<T> signal)` </td>
 <td> Binds a signal with a single argument to the instance. </td>
 </tr>
 
 <tr>
-<td> void Bind(SignalWithArgs<T>^ signal)` </td>
+<td> void Bind(SignalWithArgs<T> signal)` </td>
 <td> Binds a signal with multiple arguments to the instance. </td>
 </tr>
 
 <tr>
-<td> void Bind(SimpleSignal^ signal)` </td>
+<td> void Bind(SimpleSignal signal)` </td>
 <td> Binds a `SimpleSignal` delegate to the instance. </td>
 </tr>
 
 <tr>
-<td> void Bind(Engine::Lua::VM::LuaVM^ vmInstance, System::String^ funcName)` </td>
+<td> void Bind(Engine::Lua::VM::LuaVM vmInstance, System::String funcName)` </td>
 <td> Binds a Lua function specified by `funcName` to the instance. </td>
 </tr>
 
 <tr>
-<td> void Bind(Engine::Lua::VM::LuaVM^ vmInstance, DynValue^ temp)` </td>
+<td> void Bind(Engine::Lua::VM::LuaVM vmInstance, DynValue temp)` </td>
 <td> Binds a Lua function specified by `temp` (DynValue) to the instance. </td>
 </tr>
 
@@ -64,12 +64,12 @@ This class provides methods to bind and call signals of different types (`Simple
 </tr>
 
 <tr>
-<td> void Call(System::Object^ arg)` </td>
+<td> void Call(System::Object arg)` </td>
 <td> Invokes the binded signal with a single argument. </td>
 </tr>
 
 <tr>
-<td> void Call(cli::array<System::Object^>^ args)` </td>
+<td> void Call(cli::array<System::Object> args)` </td>
 <td> Invokes the binded signal with multiple arguments. </td>
 </tr>
 
@@ -117,27 +117,27 @@ This class maintains a list of signals and provides methods to create, retrieve,
 </tr>
 
 <tr>
-<td> ManagedSignal<T>^ GetSignalByIndex(int index) </td>
+<td> ManagedSignal<T> GetSignalByIndex(int index) </td>
 <td> Retrieves the signal at the specified index. </td>
 </tr>
 
 <tr>
-<td> int GetIndexBySignal<T>(Engine::Signals::ManagedSignal<T>^ signal) </td>
+<td> int GetIndexBySignal<T>(Engine::Signals::ManagedSignal<T> signal) </td>
 <td> Retrieves the index of a specified signal. </td>
 </tr>
 
 <tr>
-<td> bool RemoveSignal(System::Object^ signal) </td>
+<td> bool RemoveSignal(System::Object signal) </td>
 <td> Removes a specified signal from the signal list. </td>
 </tr>
 
 <tr>
-<td> ManagedSignal<T>^ CreateSignal<T>() </td>
+<td> ManagedSignal<T> CreateSignal<T>() </td>
 <td> Creates a new signal of type `ManagedSignal<T>` and adds it to the signal list. </td>
 </tr>
 
 <tr>
-<td> System::Tuple<ManagedSignal<T>^, int>^ CreateIndexedSignal<T>() </td>
+<td> System::Tuple<ManagedSignal<T>, int> CreateIndexedSignal<T>() </td>
 <td> Creates a new signal of type `ManagedSignal<T>` and inserts it into the signal list. </td>
 </tr>
 </table>
