@@ -94,20 +94,6 @@ The `SignalManager` class manages signals and signal handlers within an applicat
 
 This class maintains a list of signals and provides methods to create, retrieve, and remove signals of various types.
 
-### Constructors
-
-<table>
-<tr>
-<th> Constructor </th>
-<th> Description </th>
-</tr>
-
-<tr>
-<td> SignalManager() </td>
-<td> Initializes a new instance of the `SignalManager` class (This class is instantiated by the engine, so there's no need for instantiation, just use the singleton). </td>
-</tr>
-</table>
-
 ### Attributes
 
 <table>
