@@ -103,7 +103,7 @@ This class maintains a list of signals and provides methods to create, retrieve,
 </tr>
 
 <tr>
-<td> SignalManager()` </td>
+<td> SignalManager() </td>
 <td> Initializes a new instance of the `SignalManager` class. </td>
 </tr>
 </table>
@@ -117,17 +117,17 @@ This class maintains a list of signals and provides methods to create, retrieve,
 </tr>
 
 <tr>
-<td> ManagedSignal<T>^ GetSignalByIndex(int index)` </td>
+<td> ManagedSignal<T>^ GetSignalByIndex(int index) </td>
 <td> Retrieves the signal at the specified index. </td>
 </tr>
 
 <tr>
-<td> int GetIndexBySignal<T>(Engine::Signals::ManagedSignal<T>^ signal)` </td>
+<td> int GetIndexBySignal<T>(Engine::Signals::ManagedSignal<T>^ signal) </td>
 <td> Retrieves the index of a specified signal. </td>
 </tr>
 
 <tr>
-<td> bool RemoveSignal(System::Object^ signal)` </td>
+<td> bool RemoveSignal(System::Object^ signal) </td>
 <td> Removes a specified signal from the signal list. </td>
 </tr>
 
