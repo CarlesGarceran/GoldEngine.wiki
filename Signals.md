@@ -104,7 +104,7 @@ This class maintains a list of signals and provides methods to create, retrieve,
 
 <tr>
 <td> SignalManager() </td>
-<td> Initializes a new instance of the `SignalManager` class. </td>
+<td> Initializes a new instance of the `SignalManager` class (This class is instantiated by the engine, so there's no need for instantiation, just use the singleton). </td>
 </tr>
 </table>
 
