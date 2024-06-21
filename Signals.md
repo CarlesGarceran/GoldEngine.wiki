@@ -4,7 +4,7 @@ The `ManagedSignal<T>` class manages generic signal handlers for various types o
 
 ## Remarks
 
-This class provides methods to bind and call signals of different types (`SimpleSignal`, `LuaSignal`, `LuaSignal_V2`, `SignalWithArgs`, `SignalWithArg`, `Signal`). It is primarily used in conjunction with `Engine::Managers::SignalManager` for managing signals within an application.
+This class provides methods to bind and call signals of different types (`SimpleSignal`, `LuaSignal`, `LuaSignal_V2`, `SignalWithArgs`, `SignalWithArg`, `Signal`). It is primarily used in conjunction with `SignalManager` for managing signals within an application.
 
 ### Constructors
 
