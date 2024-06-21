@@ -1,4 +1,4 @@
-# Engine::Signals::ManagedSignal\<T\> Class
+# ManagedSignal\<T\> Class
 
 The `ManagedSignal<T>` class manages generic signal handlers for various types of signals.
 
