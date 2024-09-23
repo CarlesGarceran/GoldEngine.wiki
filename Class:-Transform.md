@@ -28,11 +28,6 @@ Every object on the engine has one associated to it due its used for the object 
 </tr>
 
 <tr>
-<td> float rotationValue </td>
-<td> Weight applied to these rotations. </td>
-</tr>
-
-<tr>
 <td> Vector3 localPosition </td>
 <td> (Not Implemented) Object position represented on the local space </td>
 </tr>
