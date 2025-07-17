@@ -181,13 +181,9 @@ Middle-level engine class responsible for querying and managing objects within t
 <td> Re-patches a GameObject attribute by UID if necessary, ensuring data validity in Lua and serialization contexts. </td>
 </tr>
 
-\#ifndef PRODUCTION\_BUILD
-
 <tr>
 <td> GameObject^ GetSelectedObject() </td>
 <td> Returns the currently selected object in the editor. (Editor-only)</td>
 </tr>
-
-\#endif
 
 </table>
