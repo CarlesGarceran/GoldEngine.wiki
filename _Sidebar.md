@@ -8,6 +8,7 @@
 
 #### [1 - Logging](https://github.com/ByCGS1999/GoldEngine/wiki/Class:-Logging)
 #### [2 - Signals](https://github.com/ByCGS1999/GoldEngine/wiki/Signals)
+#### [3 - ObjectManager](https://github.com/ByCGS1999/GoldEngine/wiki/Class:-ObjectManager)
 
 </details>
 
