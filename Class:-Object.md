@@ -1,8 +1,10 @@
-# Object
+# GameObject
 
 ## **Definition**
-Gold Engine generic scene object definition.
-The skeleton for making any kind of complex custom behaviour such as Daemons, model renderers, etc.
+
+Core engine object representing all in-scene entities. A `GameObject` contains basic transform data, layer and tag metadata, and event hooks for hierarchy and property change notifications. It supports instantiation, parenting, reflection, and coroutine handling. This is the primary class used for entity management in the scene graph.
+
+---
 
 ## **Properties**
 
@@ -13,137 +15,235 @@ The skeleton for making any kind of complex custom behaviour such as Daemons, mo
 </tr>
 
 <tr>
-<td> String name </td>
-<td> Object name on the scene </td>
+<td> bool active </td>
+<td> Determines if the GameObject is currently active in the scene. </td>
 </tr>
 
 <tr>
-<td> readonly ObjectType type </td>
-<td> Type of object (cannot be updated) </td>
+<td> System::String^ name </td>
+<td> Name identifier of the GameObject. </td>
 </tr>
 
 <tr>
-<td> <a href="https://github.com/ByCGS1999/GoldEngine/wiki/Class:-Transform">Transform</a> transform </td>
-<td> Transform component property </td>
+<td> Transform^ transform </td>
+<td> Associated Transform component for position, rotation, and scale. </td>
 </tr>
 
 <tr>
-<td> ViewSpace viewspace </td>
-<td> In which pipeline will the object will be rendered (2D or 3D) Pipeline. </td>
+<td> ViewSpace viewSpace </td>
+<td> Rendering space information (2D/3D/etc). </td>
 </tr>
 
 <tr>
-<td> Layer layerMask </td>
-<td> In which layer is the object located </td>
+<td> Layer^ layerMask </td>
+<td> Layer to which this GameObject belongs. </td>
 </tr>
 
 <tr>
-<td> String tag </td>
-<td> Tag associated to the object </td>
+<td> System::String^ tag </td>
+<td> Tag used for object filtering and logic grouping. </td>
+</tr>
+
+<tr>
+<td> List&lt;GameObject^&gt;^ childs </td>
+<td> List of child GameObjects in the hierarchy. </td>
+</tr>
+
+<tr>
+<td> Event^ onPropertyChanged </td>
+<td> Event triggered when a property is changed. </td>
+</tr>
+
+<tr>
+<td> Event^ onChildAdded </td>
+<td> Event triggered when a child is added. </td>
+</tr>
+
+<tr>
+<td> Event^ onChildRemoved </td>
+<td> Event triggered when a child is removed. </td>
+</tr>
+
+<tr>
+<td> Event^ onDescendantAdded </td>
+<td> Event triggered when a descendant is added. </td>
+</tr>
+
+<tr>
+<td> ReflectableType^ InstanceType </td>
+<td> Runtime reflection metadata for the GameObject. </td>
+</tr>
+
+<tr>
+<td> GameObject^ Parent </td>
+<td> Parent GameObject in the hierarchy. </td>
 </tr>
 
 </table>
 
+---
 
 ## **Methods**
+
 <table>
 <tr>
 <th> Method </th>
-<th> Definition</th>
-</tr>
-<tr>
-<td> virtual void Start(); </td>
-<td> Virtual method (undefined) that gets called when the object is instantiated </td>
+<th> Definition </th>
 </tr>
 
 <tr>
-<td> virtual void PhysicsUpdate(); </td>
-<td> Virtual method (undefined) that gets called when the physics engine ticks. </td>
+<td> GameObject() </td>
+<td> Default constructor. Initializes an empty GameObject. </td>
 </tr>
 
 <tr>
-<td> virtual void Update(); </td>
-<td> Virtual method (undefined) that gets called every frame (before Draw). </td>
+<td> GameObject(String^ name, Transform^ transform, ObjectType type, String^ tag, Layer^ layer) </td>
+<td> Constructs a GameObject with all primary parameters. </td>
 </tr>
 
 <tr>
-<td> virtual void Draw(); </td>
-<td> Virtual method (undefined) that gets called every frame (after Update). </td>
+<td> void Init(...) </td>
+<td> Overloaded initialization hooks used by the engine and reflection system. </td>
 </tr>
 
 <tr>
-<td> virtual void DrawImGUI(); </td>
-<td> Virtual method (undefined) that gets called in the ImGUI pass (last rendered feature). </td>
+<td> void Setup() </td>
+<td> Called during object setup phase. Can be overridden. </td>
 </tr>
 
 <tr>
-<td> virtual void DrawGizmo(); </td>
-<td> Virtual method (undefined) that gets called every frame (only visible on editor). </td>
+<td> void Start(), Update(), PhysicsUpdate(), Draw(), DrawGUI(), DrawGizmo(), DrawImGUI() </td>
+<td> Virtual lifecycle methods for different stages of simulation and rendering. </td>
 </tr>
 
 <tr>
-<td> virtual void Destroy(); </td>
-<td> Virtual method (has base definition) that gets called when the object is destroyed. </td>
+<td> void OnActive(), OnInactive() </td>
+<td> Called when the GameObject becomes active/inactive. </td>
 </tr>
 
 <tr>
-<td> T ToObjectType<T>(); </td>
-<td> Casts the current Object to a specified Object Type. Useful for casting to object inherits. </td>
+<td> void OnCollisionEnter(GameObject^ other) </td>
+<td> Triggered when a collision occurs. </td>
 </tr>
 
 <tr>
-<td> String GetTag(); </td>
-<td> Gets the tag associated to the current object. </td>
+<td> void GameUpdate(), GameDraw(), GameDrawGizmos(), GameDrawImGUI() </td>
+<td> Internal calls to trigger render and update events. </td>
 </tr>
 
 <tr>
-<td> void SetTag(String); </td>
-<td> Sets the tag associated to the current object to the input value. </td>
+<td> bool isProtected() </td>
+<td> Returns whether the GameObject is protected from deletion. </td>
 </tr>
 
 <tr>
-<td> Transform GetTransform(); </td>
-<td> Gets the transform component associated to the object. </td>
+<td> void protectMember(), unprotectMember() </td>
+<td> Protects or unprotects the GameObject. </td>
 </tr>
 
 <tr>
-<td> void SetParent(Object); </td>
-<td> Changes the parent of the current object to another. </td>
+<td> String^ getTag(), GetTag() </td>
+<td> Returns the object's tag. </td>
 </tr>
 
+<tr>
+<td> void setTag(String^), SetTag(String^) </td>
+<td> Sets the object's tag. </td>
+</tr>
+
+<tr>
+<td> Transform^ getTransform(), GetTransform() </td>
+<td> Returns the object's transform. </td>
+</tr>
+
+<tr>
+<td> void setParent(GameObject^), SetParent(GameObject^) </td>
+<td> Sets the object's parent in the hierarchy. </td>
+</tr>
+
+<tr>
+<td> ObjectType GetObjectType() </td>
+<td> Returns the engine-defined object type. </td>
+</tr>
+
+<tr>
+<td> T ToGenericType&lt;T&gt;(), T ToObjectType&lt;T&gt;() </td>
+<td> Converts this object to a generic or object-specific type. </td>
+</tr>
+
+<tr>
+<td> System::Object^ CastToType(Type^, bool) </td>
+<td> Attempts to cast this object to another .NET type. </td>
+</tr>
+
+<tr>
+<td> void Destroy() </td>
+<td> Destroys the current object and its resources. </td>
+</tr>
+
+<tr>
+<td> System::Object^ ToDerivate() </td>
+<td> Converts this object to its runtime derived type. </td>
+</tr>
+
+<tr>
+<td> Type^ GetRuntimeType() </td>
+<td> Returns the actual .NET type of this object at runtime. </td>
+</tr>
+
+<tr>
+<td> void SetActive(bool) </td>
+<td> Sets the GameObject’s active state. </td>
+</tr>
+
+<tr>
+<td> void SetLayerMask(Layer^) </td>
+<td> Assigns a new layer to this GameObject. </td>
+</tr>
+
+<tr>
+<td> List&lt;GameObject^&gt;^ GetChildren() </td>
+<td> Returns all children of this GameObject. </td>
+</tr>
+
+<tr>
+<td> GameObject^ GetChild(int), GetChild(String^) </td>
+<td> Gets a child by index or name. </td>
+</tr>
+
+<tr>
+<td> GameObject^ InstantiateChild(GameObject^) </td>
+<td> Clones and attaches a GameObject as a child. </td>
+</tr>
+
+<tr>
+<td> void LaunchCoroutine(IEnumerator^), RemoveCoroutine(IEnumerator^), CleanCoroutines() </td>
+<td> Manages coroutine execution on the GameObject. </td>
+</tr>
+
+<tr>
+<td> static void Destroy(GameObject^) </td>
+<td> Static version of object destruction. </td>
+</tr>
+
+<tr>
+<td> static GameObject^ Instantiate(GameObject^) </td>
+<td> Clones and instantiates a GameObject. </td>
+</tr>
+
+<tr>
+<td> static GameObject^ Instantiate(GameObject^, Transform^) </td>
+<td> Instantiates a GameObject with a specific parent transform. </td>
+</tr>
+
+<tr>
+<td> void* getCollisionShape() </td>
+<td> Returns the raw pointer to the Bullet collision shape. </td>
+</tr>
+
+<tr>
+<td> void createCollisionShape() </td>
+<td> Creates and initializes the Bullet collision shape. </td>
 </tr>
 
 </table>
-
-## Accessibility
-
-Depending on the language chosen we'll take different approaches for accessing the properties and methods of this class.
-For instance:
-
-On Lua the self object instanced can be accessed using the keyword 'script'.<br>
-On the other hand C++ and C# can access directly to the components due its OOP Nature.
-
-## Examples
-
-### Lua
-```lua
-function Start()
-   Logging.Log(script.name);
-end
-```
-### C++/CLI
-```cpp
-ref class NewBehaviour : public Engine::Internal::Components::Object
-{
-public:
-	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Object(name, transform, ObjectType::Script, "MyTag")
-	{
-
-	}
-
-	void Start() override
-	{
-		Logging::Log(this->name);
-	}
-};
-```
