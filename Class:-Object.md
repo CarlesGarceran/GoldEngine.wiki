@@ -102,16 +102,6 @@ Core engine object representing all in-scene entities. A `GameObject` contains b
 </tr>
 
 <tr>
-<td> void Init(...) </td>
-<td> Overloaded initialization hooks used by the engine and reflection system. </td>
-</tr>
-
-<tr>
-<td> void Setup() </td>
-<td> Called during object setup phase. Can be overridden. </td>
-</tr>
-
-<tr>
 <td> void Start(), Update(), PhysicsUpdate(), Draw(), DrawGUI(), DrawGizmo(), DrawImGUI() </td>
 <td> Virtual lifecycle methods for different stages of simulation and rendering. </td>
 </tr>
@@ -124,11 +114,6 @@ Core engine object representing all in-scene entities. A `GameObject` contains b
 <tr>
 <td> void OnCollisionEnter(GameObject^ other) </td>
 <td> Triggered when a collision occurs. </td>
-</tr>
-
-<tr>
-<td> void GameUpdate(), GameDraw(), GameDrawGizmos(), GameDrawImGUI() </td>
-<td> Internal calls to trigger render and update events. </td>
 </tr>
 
 <tr>
