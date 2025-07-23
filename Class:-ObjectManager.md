@@ -156,12 +156,14 @@ Middle-level engine class responsible for querying and managing objects within t
 ## Examples
 
 ### Lua
+In lua we have direct access to the instance as a global variable.
 ```lua
 function Start()
-   local scene = ObjectManager.GetLoadedScene(); // In lua we have direct access to the instance.
+   local scene = ObjectManager.GetLoadedScene();
 end
 ```
 ### C++/CLI
+In C++/CLI & C# we need to use Internal Resource Identificator 'Singleton<T>' to access the instance.
 ```cpp
 ref class NewBehaviour : public Engine::EngineObjects::Script
 {
@@ -173,7 +175,7 @@ public:
 
 	void Start() override
 	{
-              auto scene = Singleton<Engine::Scripting::ObjectManager^>::Instance->GetLoadedScene(); // In C++/CLI & C# we need to use the Singleton to access the instance.
+              auto scene = Singleton<Engine::Scripting::ObjectManager^>::Instance->GetLoadedScene(); 
 	}
 };
 ```
