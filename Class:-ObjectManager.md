@@ -6,33 +6,6 @@ Middle-level engine class responsible for querying and managing objects within t
 
 ---
 
-## **Properties**
-
-<table>
-<tr>
-<th> Property </th>
-<th> Definition </th>
-</tr>
-
-<tr>
-<td> static ObjectManager^ self </td>
-<td> Singleton instance of the ObjectManager. </td>
-</tr>
-
-<tr>
-<td> Scene^ loadedScene </td>
-<td> Reference to the currently loaded scene used by the object manager. </td>
-</tr>
-
-<tr>
-<td> SceneTarget target </td>
-<td> Target scene context for scripting (defaults to `RenderQueue`). </td>
-</tr>
-
-</table>
-
----
-
 ## **Methods**
 
 <table>
@@ -44,11 +17,6 @@ Middle-level engine class responsible for querying and managing objects within t
 <tr>
 <td> static ObjectManager^ singleton() </td>
 <td> Returns the singleton instance of ObjectManager. </td>
-</tr>
-
-<tr>
-<td> ObjectManager(Scene^ loadedScene) </td>
-<td> Constructor that sets the loaded scene reference. </td>
 </tr>
 
 <tr>
@@ -174,11 +142,6 @@ Middle-level engine class responsible for querying and managing objects within t
 <tr>
 <td> Task&lt;bool&gt;^ WaitForDatamodelAsync(String^ name) </td>
 <td> Asynchronously waits for the specified data model to become available. </td>
-</tr>
-
-<tr>
-<td> void PatchAttributeObject(Attribute^ attribute) </td>
-<td> Re-patches a GameObject attribute by UID if necessary, ensuring data validity in Lua and serialization contexts. </td>
 </tr>
 
 <tr>
