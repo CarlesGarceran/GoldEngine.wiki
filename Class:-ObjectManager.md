@@ -150,3 +150,30 @@ Middle-level engine class responsible for querying and managing objects within t
 </tr>
 
 </table>
+
+----
+
+## Examples
+
+### Lua
+```lua
+function Start()
+   local scene = ObjectManager.GetLoadedScene(); // In lua we have direct access to the instance.
+end
+```
+### C++/CLI
+```cpp
+ref class NewBehaviour : public Engine::EngineObjects::Script
+{
+public:
+	NewBehaviour(System::String^ name, Engine::Internal::Components::Transform^ transform) : Script(name, transform)
+	{
+
+	}
+
+	void Start() override
+	{
+              auto scene = Singleton<Engine::Scripting::ObjectManager^>::Instance->GetLoadedScene(); // In C++/CLI & C# we need to use the Singleton to access the instance.
+	}
+};
+```
